@@ -1319,6 +1319,13 @@ pol.nmds.mean <- ggplot(data=mds.scores.mean2) +
 stressplot(pol.mds2, lwd = 0.5)
 
 # Model
+# Check model assumptions
+set.seed(100)
+pol_dist_matrix <- vegdist(comm.data2[13:44], method = "bray")
+pol.check <- betadisper(pol_dist_matrix, group = comm.data2$trt)
+permutest(pol.check, permutations = 999)
+boxplot(pol.check)
+
 # Create permutation structure to account for random effects
 h.out <- with(comm.data2,
            how(plots = Plots(strata = plot_id),
@@ -1424,6 +1431,14 @@ floral.nmds.mean <- ggplot(data=floral.mds.scores.mean2) +
 
 # Stress plot # Still has weird uptick at the end but better
 stressplot(floral.mds2, lwd = 0.5)
+
+# Model
+# Check model assumptions
+set.seed(100)
+floral_dist_matrix <- vegdist(floral.comm.data2[7:33], method = "bray")
+floral.check <- betadisper(floral_dist_matrix, group = floral.comm.data2$trt)
+permutest(floral.check, permutations = 4999)
+boxplot(floral.check)
 
 # Try to add random effects by using permutation structure
 h.plant <- with(floral.comm.data2,
